@@ -1,0 +1,10 @@
+{
+  "name": "samequery",
+  "version": "1.0.0",
+  "description": "Search Console data as a short list for your assistant: why clicks changed, which pages to fix first, whether an edit helped, and which AI crawlers a site lets in.",
+  "mcpServers": {
+    "samequery": {
+      "httpUrl": "https://samequery.com/mcp"
+    }
+  }
+}

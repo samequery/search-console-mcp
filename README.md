@@ -1,0 +1,61 @@
+# SameQuery: Search Console for AI assistants
+
+A hosted, read-only MCP server that turns Google Search Console data into short answers. Ask why clicks fell, which pages to fix first and whether an edit helped.
+
+This repository holds the connection files and a skill. The service itself runs at [samequery.com](https://samequery.com) and is not open source.
+
+## Try it without an account
+
+Give your assistant this address. It has every tool and an invented blog that lost visitors:
+
+```
+https://samequery.com/mcp/demo
+```
+
+Then ask: "Why did the blog lose visitors?"
+
+`ai_access` reads real sites there too. Ask: "Which AI crawlers does example.com let in?"
+
+## Connect your own sites
+
+```
+https://samequery.com/mcp
+```
+
+Sign-in is OAuth in the browser. Then add your sites from Search Console at [samequery.com/dashboard](https://samequery.com/dashboard). One read-only Google permission covers all of them.
+
+| App | How |
+| --- | --- |
+| Claude Code | `claude mcp add --transport http samequery https://samequery.com/mcp` |
+| Codex | `codex mcp add samequery --url https://samequery.com/mcp` |
+| Gemini CLI | `gemini extensions install https://github.com/samequery/search-console-mcp` |
+| Claude, ChatGPT, Cursor, VS Code | [Steps for each app](https://samequery.com/search-console-mcp) |
+
+## Tools
+
+| Tool | What it answers |
+| --- | --- |
+| `why_clicks_changed` | Why clicks fell or grew: the pages and searches behind it, the likely reasons, Google updates on those days, clicks from AI answers |
+| `what_to_do` | What to fix first |
+| `one_page` | One page: weeks, searches, its state in Google, edits |
+| `search_data` | Any other question to Search Console, up to 16 months back |
+| `ai_access` | Which AI crawlers may read a page of any public site |
+| `site_health` | Pages missing from Google, broken links, speed on phones |
+| `logged_changes` | Clicks before and after each edit |
+| `list_sites`, `site_numbers`, `compare_with_others`, `plan`, `payment_link` | Sites, totals, what is usual elsewhere, prices |
+
+All tools are read-only. Details for assistants: [llms.txt](https://samequery.com/llms.txt).
+
+## Prices
+
+Connecting an assistant and importing by hand are free. Weekly imports and health checks cost $9 a month for one site, $29 for three or $79 for ten. [Compare the plans](https://samequery.com/pricing).
+
+## Data
+
+SameQuery cannot change your site or your Search Console. What is stored and how to delete it: [Data and privacy](https://samequery.com/privacy).
+
+Questions or a wrong answer from a tool: open an issue or write to hello@samequery.com. Please leave private search data out of issues.
+
+## Licence
+
+The files in this repository are under the [MIT licence](LICENSE). It does not cover the hosted service or the SameQuery name and logo.

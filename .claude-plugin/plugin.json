@@ -1,0 +1,21 @@
+{
+  "name": "samequery",
+  "version": "1.0.0",
+  "description": "Search Console data as a short list for your assistant: why clicks changed, which pages to fix first, whether an edit helped, and which AI crawlers a site lets in.",
+  "author": {
+    "name": "SameQuery",
+    "url": "https://samequery.com"
+  },
+  "homepage": "https://samequery.com/search-console-mcp",
+  "repository": "https://github.com/samequery/search-console-mcp",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "google-search-console",
+    "search-console",
+    "mcp",
+    "analytics",
+    "ai-overviews",
+    "robots-txt"
+  ]
+}
