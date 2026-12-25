@@ -48,7 +48,7 @@ All tools are read-only. Details for assistants: [llms.txt](https://samequery.co
 
 ## Prices
 
-Connecting an assistant and importing by hand are free. Weekly imports and health checks cost $9 a month for one site, $29 for three or $79 for ten. [Compare the plans](https://samequery.com/pricing).
+Connecting an assistant and importing by hand are free. Weekly imports and health checks cost $9 a month for one site, $19 for three or $79 for ten. [Compare the plans](https://samequery.com/pricing).
 
 ## Data
 
