@@ -41,6 +41,7 @@ Sign-in is OAuth in the browser. Then add your sites from Search Console at [sam
 | `search_data` | Any other question to Search Console, up to 16 months back |
 | `ai_access` | Which AI crawlers may read a page of any public site |
 | `site_health` | Pages missing from Google, broken links, speed on phones |
+| `who_links` | Which sites link to yours and whether the links still work |
 | `logged_changes` | Clicks before and after each edit |
 | `list_sites`, `site_numbers`, `compare_with_others`, `plan`, `payment_link` | Sites, totals, what is usual elsewhere, prices |
 
@@ -48,7 +49,7 @@ All tools are read-only. Details for assistants: [llms.txt](https://samequery.co
 
 ## Prices
 
-Connecting an assistant and importing by hand are free. Weekly imports and health checks cost $9 a month for one site, $19 for three or $79 for ten. [Compare the plans](https://samequery.com/pricing).
+Connecting an assistant and importing by hand are free. Weekly imports and health checks cost $9 a month for one site, $19 for three or $59 for 25. [Compare the plans](https://samequery.com/pricing).
 
 ## Data
 
