@@ -22,7 +22,7 @@ Then ask: "Why did the blog lose visitors?"
 https://samequery.com/mcp
 ```
 
-Sign-in is OAuth in the browser. Then add your sites from Search Console at [samequery.com/dashboard](https://samequery.com/dashboard). One read-only Google permission covers all of them.
+Sign-in is OAuth in the browser. Then add your sites from Search Console at [samequery.com/dashboard](https://samequery.com/dashboard). Google access is read-only. Choose which sites the assistant can read on the consent screen. When connecting before adding sites, access to future sites requires explicit consent. Review or revoke a connection on the AI assistant page.
 
 | App | How |
 | --- | --- |
@@ -48,6 +48,8 @@ Sign-in is OAuth in the browser. Then add your sites from Search Console at [sam
 All tools are read-only. Details for assistants: [llms.txt](https://samequery.com/llms.txt).
 
 ## Prices
+
+The `payment_link` tool opens SameQuery to review the plan. Only the owner can start checkout in the workspace.
 
 Connecting an assistant and importing by hand are free. Weekly imports and health checks cost $9 a month for one site, $19 for three or $59 for 25. [Compare the plans](https://samequery.com/pricing).
 
