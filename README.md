@@ -47,6 +47,13 @@ Sign-in is OAuth in the browser. Then add your sites from Search Console at [sam
 
 All tools are read-only. Details for assistants: [llms.txt](https://samequery.com/llms.txt).
 
+## Skills
+
+| Skill | What for |
+| --- | --- |
+| `explain-search-traffic` | Why clicks changed and what to fix first |
+| `improve-page-seo` | Rules for titles, texts, queries, links and markup, each with its source and how well it is proven |
+
 ## Prices
 
 The `payment_link` tool opens SameQuery to review the plan. Only the owner can start checkout in the workspace.
