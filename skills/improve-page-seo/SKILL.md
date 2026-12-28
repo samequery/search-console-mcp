@@ -17,8 +17,9 @@ Checked against its sources on 2026-12-28. For the source and strength of a rule
 
 | What the data shows | Likely cause | Do |
 | --- | --- | --- |
-| Position held, impressions held, clicks fell | An AI answer or block above, or a weaker title | Look at the results page. A block above: a new title rarely wins the clicks back, so add what the block cannot give and aim at other queries. No block: the title. Cannot look: say so and offer the edit as a condition |
-| Position fell for the main queries | A better answer elsewhere, an update, lost links | Compare with the pages above, add what is missing |
+| Position held, impressions held, clicks fell | An AI answer or block above, or a weaker title | Look at the results page. A block above: a new title rarely wins the clicks back, so add what the block cannot give and aim at other queries. The generative AI report in Search Console (by page, no queries) and AI Performance in Bing show how often AI answers used the page. No block: the title. Cannot look: say so and offer the edit as a condition |
+| Position fell a little (2 to 4) | Normal movement, an update | Leave a page that does well alone |
+| Position fell far and stays there (4 to 29) | A better answer elsewhere, an update, lost links | Whole site fell: review the site as a whole. One page: compare with the pages above, add what is missing |
 | Impressions fell, position held | Less demand | Compare with last year, leave the page alone |
 | Position 4–20 with impressions | Close, not chosen | Answer that query better, add internal links |
 | Two pages swap places for one query | Same intent twice | Merge, or separate the topics |
@@ -37,7 +38,7 @@ Checked against its sources on 2026-12-28. For the source and strength of a rule
 ## Description
 
 - Unique for pages that matter, the point in the first 110–120 characters, about 155 in all. Google sets no limit and often takes text from the page instead.
-- Facts such as price, size, author. Low priority: do it after the title and the content.
+- Facts such as price, size, author. Low priority for Google: do it after the title and the content. For Bing fix missing, repeated or very short ones, they may cost indexing and citations.
 
 ## Headings and text
 
@@ -47,7 +48,8 @@ Checked against its sources on 2026-12-28. For the source and strength of a rule
 - Add something others lack: own measurements, photos, prices, tests, experience. Google names this as the most useful advice of its guide for AI answers.
 - Use the words of the audience once where they belong. Google understands synonyms. Yandex says a page without the term of the query is unlikely to answer it well.
 - A real author, sources for facts, dates that are true. Never invent authors, reviews, numbers or quotes.
-- Text written with AI is allowed if a person checks it and it adds value. Many pages made to catch query variants are spam.
+- Text written with AI is allowed if it adds value. A person checks AI-written text, titles, descriptions, alt text and markup before they go live.
+- Spam: many pages made to catch query variants, near-identical city pages that lead to one page, copied product or affiliate texts, a third-party section placed to borrow the ranking of the site.
 
 ## Which queries
 
@@ -76,17 +78,20 @@ Two pages for one query is not a fault in itself. Merge with a 301 only when the
 
 ## Technical
 
-- One address per content with an absolute canonical to itself. Redirects 301 or 308 to the closest equivalent, not all to the home page.
-- hreflang: links in both directions, full addresses, a separate address per language, the main text translated. For Yandex put it into the HTML. Do not close weak languages to "save crawl budget" on a small site.
+- One address per content with an absolute canonical to itself. Redirects 301 or 308 to the closest equivalent, not all to the home page. A deleted page without an equivalent answers 404 or 410.
+- To take a page out of search use noindex and leave it open in robots.txt, or the engine never sees the noindex.
+- Lists: each page has its own address and canonical and is linked with `<a href>`. Page 2 is not a copy of page 1. Keep filter and sort addresses out of the index.
+- Check the rendered HTML in URL Inspection. Google does not click or type to load text. Never ship noindex and remove it by script. The mobile page carries the same main text, headings and markup as the desktop one; accordions are fine.
+- hreflang: each version lists itself and all others with full addresses. Without a link back Google ignores the pair. Also a separate address per language, the main text translated. For Yandex put it into the HTML. Do not redirect visitors by a guessed language or IP, link the versions. Do not close weak languages to "save crawl budget" on a small site.
 - `lastmod` and visible dates change only with a real edit. Send IndexNow (Bing, Yandex) only what changed.
-- Structured data describes what is visible and helps only where the engine shows a result for it: Product, Review, Article, Breadcrumb, Recipe, Event, Video and others. **FAQ and HowTo no longer show in Google.** Harmless to keep, pointless to add for Google. Whether Yandex or Bing show them was not checked.
-- Images: `<img>`, useful alt text, relevant text nearby.
+- Structured data describes what is visible and helps only where the engine shows a result for it: Product, Review, Article, Breadcrumb, Recipe, Event, Video and others. **FAQ and HowTo no longer show in Google.** Harmless to keep, pointless to add for Google. Whether Yandex or Bing show them was not checked. No star markup for reviews of your own business on your own site.
+- Images: `<img>`, useful alt text, relevant text nearby. `og:image` is a large relevant picture, not a logo. For Discover at least 1200 px wide, with `max-image-preview:large`.
 - Speed: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 for 75% of visits. Fix failures for the reader's sake, do not chase 100 points.
 
 ## AI answers
 
 - Google ignores llms.txt. Other services may read it, none has shown a gain. Google also needs no special markup and no cutting of text into pieces. The page has to be indexed and allowed to show a snippet.
-- `nosnippet`, `max-snippet` and the setting in Search Console control AI Overviews. Google-Extended does not.
+- `nosnippet`, `max-snippet` and the setting in Search Console control AI Overviews. Google-Extended does not. In Bing `noarchive` keeps a page out of Copilot answers and `nocache` limits them to address, title and snippet. Check these before any work on AI answers.
 - Clear facts with sources help when a page is already found. No trick has shown a stable effect across assistants.
 
 ## Never
@@ -98,7 +103,7 @@ Buy links, fake clicks or reviews, hide text, stuff keywords, change dates witho
 1. Note the date, the page, the old and the new version, the reason. SameQuery notices new titles by itself and keeps logged edits.
 2. Compare whole weeks before and after without the week of the edit. Leave out the last three days.
 3. Compare with the rest of the site or similar unedited pages. On a site in several languages edit one and keep the others for comparison.
-4. Wait at least two to four weeks. If a core update ran, wait a full week after it ended (dates: https://status.search.google.com, the last one of 2026 ended on 18 December). Below 100 impressions do not judge the click rate.
+4. Wait at least two to four weeks. If a core update ran, compare a full week after it ended with a week before it began. Dates: https://status.search.google.com. Open the entry, since its first date may be the announcement. Core updates ran 10–24 November and 2–18 December 2026, and one is announced for January 2027. Some effects take months. Below 100 impressions do not judge the click rate.
 5. Say "more", "less" or "cannot tell". On small sites most results are "cannot tell". Never promise a percentage.
 
 ## Your answer
