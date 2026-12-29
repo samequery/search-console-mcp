@@ -85,7 +85,7 @@ Two pages for one query is not a fault in itself. Merge with a 301 only when the
 - hreflang: each version lists itself and all others with full addresses. Without a link back Google ignores the pair. Also a separate address per language, the main text translated. For Yandex put it into the HTML. Do not redirect visitors by a guessed language or IP, link the versions. Do not close weak languages to "save crawl budget" on a small site.
 - `lastmod` and visible dates change only with a real edit. Send IndexNow (Bing, Yandex) only what changed.
 - Structured data describes what is visible and helps only where the engine shows a result for it: Product, Review, Article, Breadcrumb, Recipe, Event, Video and others. **FAQ and HowTo no longer show in Google.** Harmless to keep, pointless to add for Google. Whether Yandex or Bing show them was not checked. No star markup for reviews of your own business on your own site.
-- Images: `<img>`, useful alt text, relevant text nearby. `og:image` is a large relevant picture, not a logo. For Discover at least 1200 px wide, with `max-image-preview:large`.
+- Images: `<img>`, useful alt text, relevant text nearby. `og:image` is a large relevant picture, not a logo. For Discover at least 1200 px wide, with `max-image-preview:large`. For news, reviews and guides use the skill `get-into-google-discover`.
 - Speed: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 for 75% of visits. Fix failures for the reader's sake, do not chase 100 points.
 
 ## AI answers

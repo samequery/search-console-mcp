@@ -2,7 +2,7 @@
 
 A hosted, read-only MCP server that turns Google Search Console data into short answers. Ask why clicks fell, which pages to fix first and whether an edit helped.
 
-This repository holds the connection files and a skill. The service itself runs at [samequery.com](https://samequery.com) and is not open source.
+This repository holds the connection files and three skills. The two about pages work without an account. The service itself runs at [samequery.com](https://samequery.com) and is not open source.
 
 ## Try it without an account
 
@@ -40,7 +40,7 @@ Sign-in is OAuth in the browser. Then add your sites from Search Console at [sam
 | `one_page` | One page: weeks, searches, its state in Google, edits |
 | `search_data` | Any other question to Search Console, up to 16 months back |
 | `ai_access` | Which AI crawlers may read a page of any public site |
-| `site_health` | Pages missing from Google, broken links, speed on phones |
+| `site_health` | Pages missing from Google, broken links, speed on phones, what articles lack for Google Discover |
 | `who_links` | Which sites link to yours and whether the links still work |
 | `logged_changes` | Clicks before and after each edit |
 | `list_sites`, `site_numbers`, `compare_with_others`, `plan`, `payment_link` | Sites, totals, what is usual elsewhere, prices |
@@ -53,6 +53,7 @@ All tools are read-only. Details for assistants: [llms.txt](https://samequery.co
 | --- | --- |
 | `explain-search-traffic` | Why clicks changed and what to fix first |
 | `improve-page-seo` | Rules for titles, texts, queries, links and markup, each with its source and how well it is proven |
+| `get-into-google-discover` | What articles lack for Google Discover and Google News, with a script that measures the real pictures |
 
 ## Prices
 
