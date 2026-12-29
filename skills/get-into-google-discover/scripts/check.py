@@ -8,13 +8,15 @@ FIX: recommended by Google and missing. LOOK: a person has to decide or check.
 """
 
 import http.client
+import ipaddress
 import json
 import re
+import socket
 import sys
 import time
 import urllib.request
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 AGENT = "Mozilla/5.0 (compatible; discover-check/1.0)"
 GOOGLE = ("robots", "googlebot", "googlebot-news")
@@ -125,7 +127,7 @@ def judge(page, headers=(), sizes=()):
     elif not big:
         out.append(f"FIX: the largest picture is {max((w, h) for _u, (w, h) in known)[0]} pixels wide. Recommended: 1200 or more, and over 300,000 pixels")
     elif not any(abs(w / h - 16 / 9) <= 0.03 for _u, w, h in big):
-        out.append(f"FIX: no large picture is 16:9, the first is {big[0][1]} x {big[0][2]}. Recommended: 16:9, such as 1280 x 720")
+        out.append(f"LOOK: no large picture is 16:9, the first is {big[0][1]} x {big[0][2]}. It works. For new pictures take 16:9, such as 1280 x 720")
     told_ = page.meta.get("og:image:width"), page.meta.get("og:image:height")
     if page.images and sizes and sizes[0][1] and all(told_) and told_ != tuple(map(str, sizes[0][1])):
         out.append(f"FIX: og:image:width and height say {told_[0]} x {told_[1]}, the file is {sizes[0][1][0]} x {sizes[0][1][1]}")
@@ -164,12 +166,35 @@ def size(b):
     return found if found and all(found) else None
 
 
-def get(url, most):
-    if not url.startswith(("https://", "http://")):
+def public(url):
+    """A page may name any address as its picture, so nothing inside a network is opened."""
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
         raise ValueError("not a web address")
+    for found in socket.getaddrinfo(parts.hostname, None):
+        if not ipaddress.ip_address(found[4][0].split("%")[0]).is_global:
+            raise ValueError("not a public address")
+
+
+class Careful(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        public(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+opener = urllib.request.build_opener(Careful)
+
+
+def show(text):
+    """What a page wrote is data: short, and on one line."""
+    return re.sub(r"\s+", " ", str(text))[:200]
+
+
+def get(url, most):
+    public(url)
     time.sleep(1)
     ask = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(ask, timeout=20) as r:
+    with opener.open(ask, timeout=20) as r:
         return r.read(most), r.headers, r.url
 
 
@@ -196,11 +221,11 @@ def main(urls):
             first += [u for x in found for u in pictures(x.get("primaryImageOfPage"), named)]
             images = list(dict.fromkeys(urljoin(here, u) for u in page.images + first))[:4]
         except ERRORS as exc:
-            print("  could not be read:", type(exc).__name__, exc)
+            print("  could not be read:", type(exc).__name__, show(exc))
             bad = 1
             continue
         if here != url:
-            print("  leads to", here)
+            print("  leads to", show(here))
         if len(body) > READ:
             print("  LOOK: Google reads only the first 2 MB of this page")
         for u in images:
@@ -211,12 +236,12 @@ def main(urls):
                     measured[u] = None
         lines = judge(page, head.get_all("X-Robots-Tag") or [], [(u, measured[u]) for u in images])
         bad |= bool(lines)
-        print("\n".join("  " + x for x in lines) or "  nothing missing that code can show")
+        print("\n".join("  " + show(x) for x in lines) or "  nothing missing that code can show")
         if images:
             seen.setdefault(images[0], set()).add(here)
     for image, pages in seen.items():
         if len(pages) > 1:
-            print(f"LOOK: {len(pages)} of these pages share one picture: {image}\n  Fine for translations of one article, otherwise give each its own")
+            print(f"LOOK: {len(pages)} of these pages share one picture: {show(image)}\n  Fine for translations of one article, otherwise give each its own")
     return bad
 
 
@@ -248,6 +273,12 @@ def test():
     assert size(jpeg) == (1280, 720)
     assert size(b"RIFF\0\0\0\0WEBPVP8X" + b"\0" * 8 + (1279).to_bytes(3, "little") + (719).to_bytes(3, "little")) == (1280, 720)
     assert size(b"<svg") is None
+    for inside in ("http://127.0.0.1/a.png", "http://[::1]/", "http://192.168.0.1/", "http://169.254.169.254/", "file:///etc/hosts"):
+        try:
+            public(inside)
+        except ValueError:
+            continue
+        raise AssertionError(inside)
     print("PASS")
 
 

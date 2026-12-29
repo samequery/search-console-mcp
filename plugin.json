@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "samequery",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Search Console data as a short list for your assistant: why clicks changed, which pages to fix first, whether an edit helped, and which AI crawlers a site lets in.",
   "author": {
     "name": "SameQuery",
