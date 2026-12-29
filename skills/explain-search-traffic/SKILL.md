@@ -11,7 +11,7 @@ SameQuery sees searches on Google and Bing, not every visitor. If the user speak
 
 1. Call `list_sites` to get the domain. If a site is missing, the owner adds it at https://samequery.com/dashboard.
 2. Call `why_clicks_changed`. Without dates it compares the last 28 days with the 28 before.
-3. If clicks fell, call it again with `against` set to `year`. A similar fall a year earlier suggests seasonality. One pair of years is insufficient to establish the cause.
+3. If clicks fell, read `last_year` in the answer. A similar fall a year earlier suggests seasonality, but one pair of years does not prove the cause. If `last_year` is missing, Google has no numbers that old or the fall is not clear. Call again with `against` set to `year` only to compare page by page.
 4. Say first whether the change is more than chance. Then name the pages behind it, the likely reason for each with its numbers, and one next step per page.
 
 ## What should I fix first?
